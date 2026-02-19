@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --------------------------------------
+// Tabelle 1: Die Grafikkarten (Input)
+// --------------------------------------
+model Gpu {
+  id          String @id @default(uuid()) // Eindeutige ID
+  slug        String @unique              // Für die URL: /monitor-fuer-[slug]
+  name        String
+  brand       String // "NVIDIA", "AMD", "Intel"
+  analysisText       String?  
+  recommendationText String?
+  
+  // Technische Daten für den Algorithmus
+  rank        Int    // Leistungsscore (z.B. 100 = RTX 4090, 10 = GTX 1050)
+  vram        Int    // in GB
+  targetRes   String // "1080p", "1440p", "4k"
+  
+  createdAt   DateTime @default(now())
+}
+
+// --------------------------------------
+// Tabelle 2: Die Monitore (Output)
+// --------------------------------------
+model Monitor {
+  id          String @id @default(uuid())
+  name        String
+  brand       String // "LG", "Dell", "Samsung"
+  
+  // Technische Daten
+  resolution  String // "1080p", "1440p", "4k"
+  hz          Int    // 60, 144, 240
+  panel       String // "IPS", "OLED", "VA"
+  size        Int    // Zoll: 24, 27, 32
+  
+  
+  // Monetarisierung
+  price       String
+  affiliateLink String
+  imageUrl    String?
+
+  createdAt   DateTime @default(now())
+}

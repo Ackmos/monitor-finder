@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "ps5",
+    "name": "PlayStation 5",
+    "target_res": "4k",
+    "min_hz": 120,
+    "description": "Die PS5 schafft 4K bei 120Hz. Du brauchst HDMI 2.1."
+  },
+  {
+    "slug": "xbox-series-s",
+    "name": "Xbox Series S",
+    "target_res": "1440p",
+    "min_hz": 60,
+    "description": "Die Series S zielt auf 1440p Gaming ab."
+  },
+  {
+    "slug": "rtx-4090",
+    "name": "NVIDIA RTX 4090",
+    "target_res": "4k",
+    "min_hz": 144,
+    "description": "Das Biest unter den Grafikkarten. 4K ist Pflicht."
+  }
+]

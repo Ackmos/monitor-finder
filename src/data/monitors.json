@@ -1,0 +1,26 @@
+[
+  {
+    "id": "lg-c2",
+    "name": "LG OLED C2",
+    "resolution": "4k",
+    "hz": 120,
+    "price": "999€",
+    "link": "https://amazon.de/..." 
+  },
+  {
+    "id": "dell-s2721",
+    "name": "Dell S2721DGFA",
+    "resolution": "1440p",
+    "hz": 165,
+    "price": "350€",
+    "link": "https://amazon.de/..."
+  },
+  {
+    "id": "benq-zowie",
+    "name": "BenQ Zowie XL",
+    "resolution": "1080p",
+    "hz": 240,
+    "price": "400€",
+    "link": "https://amazon.de/..."
+  }
+]
