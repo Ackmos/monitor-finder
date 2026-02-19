@@ -28,7 +28,7 @@ export default function MonitorDetails({ monitor, onClose }: { monitor: any; onC
       >
         {/* Header */}
         <div className="sticky top-0 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md p-6 border-b flex justify-between items-center z-10">
-          <h2 className="text-2xl font-black">{monitor.brand} Details</h2>
+          <h4 className="text-2xl font-black">{monitor.brand} Details</h4>
           <button 
             onClick={onClose} 
             className="p-2 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-full transition-colors"
@@ -52,7 +52,7 @@ export default function MonitorDetails({ monitor, onClose }: { monitor: any; onC
             </div>
 
           <div>
-            <h1 className="text-3xl font-bold mb-2">{monitor.name}</h1>
+            <h3 className="text-3xl font-bold mb-2">{monitor.name}</h3>
             <div className="flex gap-2">
               <span className="px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-full uppercase">
                 {monitor.resolution}

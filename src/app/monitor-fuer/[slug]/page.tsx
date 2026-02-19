@@ -27,6 +27,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 1. Params awaiten, da es in Next.js 15 ein Promise ist
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://monitor-finder.vercel.app';
   const resolvedParams = await params; 
   const slug = resolvedParams.slug;
 
@@ -40,7 +41,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Bester Monitor für ${gpu.name} | Ranking #${gpu.rank}`,
-    description: gpu.analysisText || `Experten-Tipps für die ${gpu.name}.`,
+    description: gpu.analysisText?.substring(0, 155) || `Experten-Tipps für die ${gpu.name}.`,
+    alternates: {
+      canonical: `${baseUrl}/monitor-fuer/${slug}`, // <-- Das fixt den Fehler!
+    },
   };
 }
 

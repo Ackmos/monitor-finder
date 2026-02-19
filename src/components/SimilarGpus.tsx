@@ -25,7 +25,7 @@ export default async function SimilarGpus({ currentGpuId, currentRank }: Similar
 
   return (
     <section className="mt-32 pt-20 border-t border-slate-200 dark:border-zinc-800">
-      <h2 className="text-3xl font-bold mb-10 text-center">Ähnliche Grafikkarten-Setups</h2>
+      <div className="text-3xl font-bold mb-10 text-center">Ähnliche Grafikkarten-Setups</div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {similarGpus.map((simGpu) => (
           <Link 
