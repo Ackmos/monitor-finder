@@ -10,7 +10,7 @@ import GpuHero from "@/components/GpuHero";
 import MonitorGrid from "@/components/MonitorGrid";
 import SimilarGpus from "@/components/SimilarGpus";
 import BuyingGuide from "@/components/BuyingGuide";
-import GpuSchema from "@/components/GpuSchema";
+
 
 export async function generateStaticParams() {
   try {
@@ -44,26 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function GpuPage({ params }: Props) {
-  const { slug } = await params; // Next.js 15+
 
-  const gpu = await prisma.gpu.findUnique({
-    where: { slug },
-  });
-
-  if (!gpu) notFound();
-
-  return (
-    <main>
-      <GpuSchema gpu={gpu} />
-      
-      {/* Dein restliches Design (h1, Textboxen etc.) */}
-      <h1 className="text-4xl font-bold">Monitor für {gpu.name}</h1>
-      <p className="mt-4">{gpu.analysisText}</p>
-      {/* ... */}
-    </main>
-  );
-}
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
